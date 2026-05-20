@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: dim_cliente
+    description: "Dimensión de clientes"
+    columns:
+      - name: cliente_key
+        tests:
+          - not_null
+          - unique
+      - name: razon_social
+        tests:
+          - not_null
+
+  - name: dim_producto
+    description: "Dimensión de productos"
+    columns:
+      - name: producto_key
+        tests:
+          - not_null
+          - unique
+      - name: nombre_producto
+        tests:
+          - not_null
+
+  - name: dim_vendedor
+    description: "Dimensión de vendedores"
+    columns:
+      - name: vendedor_key
+        tests:
+          - not_null
+          - unique
+      - name: nombre_vendedor
+        tests:
+          - not_null
+
+  - name: dim_almacen
+    description: "Dimensión de almacenes"
+    columns:
+      - name: almacen_key
+        tests:
+          - not_null
+          - unique
+      - name: nombre_almacen
+        tests:
+          - not_null
+
+  - name: dim_tiempo
+    description: "Dimensión de tiempo"
+    columns:
+      - name: tiempo_key
+        tests:
+          - not_null
+          - unique
+      - name: fecha
+        tests:
+          - not_null
+          - unique
+
+  - name: fact_ventas
+    description: "Tabla de hechos de ventas"
+    columns:
+      - name: venta_detalle_key
+        tests:
+          - not_null
+          - unique
+      - name: tiempo_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_tiempo')
+              field: tiempo_key
+      - name: cliente_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cliente')
+              field: cliente_key
+      - name: producto_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_producto')
+              field: producto_key
+      - name: vendedor_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vendedor')
+              field: vendedor_key
+      - name: almacen_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_almacen')
+              field: almacen_key
+      - name: total_linea
+        tests:
+          - not_null
+
+  - name: fact_pagos
+    description: "Tabla de hechos de pagos"
+    columns:
+      - name: pago_key
+        tests:
+          - not_null
+          - unique
+      - name: tiempo_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_tiempo')
+              field: tiempo_key
+      - name: cliente_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cliente')
+              field: cliente_key
+      - name: vendedor_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vendedor')
+              field: vendedor_key
+      - name: almacen_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_almacen')
+              field: almacen_key
+      - name: monto_total
+        tests:
+          - not_null
